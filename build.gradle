@@ -78,6 +78,14 @@ project(":server") {
     }
 }
 
+project(":logic") {
+    apply plugin: "java"
+
+    dependencies {
+
+    }
+}
+
 tasks.eclipse.doLast {
     delete ".project"
 }
