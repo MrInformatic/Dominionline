@@ -1,0 +1,25 @@
+package net.mrinformatic.dominionline.server;
+
+import com.esotericsoftware.kryonet.Listener;
+import com.esotericsoftware.kryonet.Server;
+
+import java.io.IOException;
+
+/**
+ * Created by philipp on 11.11.16.
+ */
+public class ServerLauncher {
+    public static void main(String[] args){
+        try {
+            Server server = new Server();
+            server.start();
+            server.bind(54555,54777);
+
+            server.addListener(new Listener(){
+
+            });
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
