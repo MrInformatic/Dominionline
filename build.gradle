@@ -63,6 +63,8 @@ project(":core") {
 
 
     dependencies {
+        compile project(":logic")
+        compile project(":networking")
         compile "kryonet:kryonet:2.21"
         compile "com.badlogicgames.gdx:gdx:$gdxVersion"
 
@@ -73,6 +75,8 @@ project(":server") {
     apply plugin: "java"
 
     dependencies {
+        compile project(":logic")
+        compile project(":networking")
         compile "kryonet:kryonet:2.21"
 
     }
@@ -83,6 +87,14 @@ project(":logic") {
 
     dependencies {
 
+    }
+}
+
+project(":networking") {
+    apply plugin: "java"
+
+    dependencies {
+        compile "kryonet:kryonet:2.21"
     }
 }
 

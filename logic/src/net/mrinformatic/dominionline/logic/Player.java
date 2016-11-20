@@ -16,12 +16,27 @@ public class Player {
     private LinkedList<Integer> handStack = new LinkedList<Integer>();
     private LinkedList<Integer> disposeStack = new LinkedList<Integer>();
 
+    public void Player(){
+
+    }
+
     public void buyCard(int card){
 
     }
 
+    public void endTurn(){
+        while(!handStack.isEmpty()){
+            disposeStack.add(handStack.remove());
+        }
+        addHandCards(5);
+    }
+
     public void addHandCard(){
-        int card = supplierStack.remove(Game.random.nextInt(supplierStack.size()));
+        if(supplierStack.size()==0){
+            supplierStack = disposeStack;
+            disposeStack = new LinkedList<Integer>();
+        }
+        int card = supplierStack.remove(Game.RANDOM.nextInt(supplierStack.size()));
         addHandCard();
     }
 
@@ -32,15 +47,17 @@ public class Player {
         handStack.add(card);
     }
 
-    public void addCards(int amount){
+    public void addHandCards(int amount){
         for(int i=0;i<amount;i++){
             addHandCard();
         }
     }
 
     public void useCard(int handIndex){
-        if(Game.CARDS[handStack.get(handIndex)] instanceof ActionCard){
-            ((ActionCard)Game.CARDS[handStack.get(handIndex)]).use(this);
+        int card = handStack.get(handIndex);
+        if(Game.CARDS[card] instanceof ActionCard){
+            ((ActionCard)Game.CARDS[card]).use(this);
+            handStack.remove(handIndex);
         }
     }
 

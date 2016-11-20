@@ -3,6 +3,7 @@ package net.mrinformatic.dominionline.server;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 import com.esotericsoftware.kryonet.Server;
+import net.mrinformatic.dominionline.logic.Game;
 
 import java.io.IOException;
 
@@ -10,6 +11,8 @@ import java.io.IOException;
  * Created by philipp on 11.11.16.
  */
 public class ServerLauncher {
+    private Game game;
+
     public static void main(String[] args){
         try {
             Server server = new Server();
