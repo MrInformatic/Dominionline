@@ -9,6 +9,7 @@ import java.util.LinkedList;
  * Created by philipp on 11.11.16.
  */
 public class Player {
+    private int id;
     private int money;
     private int purchasesCount;
     private int actionCount;
@@ -16,12 +17,15 @@ public class Player {
     private LinkedList<Integer> handStack = new LinkedList<Integer>();
     private LinkedList<Integer> disposeStack = new LinkedList<Integer>();
 
-    public void Player(){
-
+    public Player(int id){
+        this.id = id;
     }
 
-    public void buyCard(int card){
-
+    public void buyCard(int cardId){
+        if(Game.CARDS[cardId].getValue()<=money){
+            money -= Game.CARDS[cardId].getValue();
+            disposeStack.add(cardId);
+        }
     }
 
     public void endTurn(){
@@ -37,7 +41,7 @@ public class Player {
             disposeStack = new LinkedList<Integer>();
         }
         int card = supplierStack.remove(Game.RANDOM.nextInt(supplierStack.size()));
-        addHandCard();
+        addHandCard(card);
     }
 
     public void addHandCard(int card){
@@ -71,5 +75,13 @@ public class Player {
 
     public int getActionCount() {
         return actionCount;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
