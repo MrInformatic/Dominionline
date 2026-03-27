@@ -1,5 +1,6 @@
 package net.mrinformatic.dominionline.logic;
 
+import net.mrinformatic.dominionline.logic.card.Bronze;
 import net.mrinformatic.dominionline.logic.card.Card;
 
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ public class Game {
     public static final int MAX_PLAYERS = 4;
     public static final Random RANDOM = new Random();
     public static final Card[] CARDS = new Card[]{
-
+        new Bronze()
     };
 
     private boolean started = false;

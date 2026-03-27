@@ -1,0 +1,13 @@
+{
+  com.badlogic.gdx.graphics.g2d.BitmapFont: {
+    TimesNewRoman: {
+      file: TimesNewRoman.fnt
+    }
+  }
+
+  com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle: {
+    default: {
+      font:TimesNewRoman
+    }
+  }
+}

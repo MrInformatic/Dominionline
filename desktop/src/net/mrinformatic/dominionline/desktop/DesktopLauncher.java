@@ -7,6 +7,8 @@ import net.mrinformatic.dominionline.Dominionline;
 public class DesktopLauncher {
 	public static void main (String[] arg) {
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
+		config.height = 900;
+		config.width = 1600;
 		new LwjglApplication(new Dominionline(), config);
 	}
 }

@@ -1,0 +1,26 @@
+
+gui.png
+format: RGBA8888
+filter: Nearest,Nearest
+repeat: none
+card
+  rotate: false
+  xy: 0, 32
+  size: 320, 480
+  orig: 320, 480
+  offset: 0, 0
+  index: -1
+TimesNewRoman
+  rotate: false
+  xy: 320, 256
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: 0
+badlogic
+  rotate: false
+  xy: 320, 0
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
